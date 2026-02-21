@@ -1,46 +1,43 @@
-# Getting Started with Create React App
+# Jest vs React Test library
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+1. Jest -> Javscript testing frame work, it is test runner, finds the tests, determine whether tests passed or failed
 
-## Available Scripts
+2. RTL -> Javascript testing utility that provides virtual DOM for testing React components 
 
-In the project directory, you can run:
+# types of tests
 
-### `npm start`
+ 1. Unit test -> testing individual building blocks of applications like class, function or components 
+    1. they are quick
+ 2. Integration test -> testing combination of units (developed and other building blocks ) and make sure they work together
+    2. they take time to test
+ 3. End to end test
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+    testing entire application flow and ensuring it works as designed from start to end
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+3. what is test
 
-### `npm test`
+    we have to ensure written code giving expected output , otherwise return error
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-### `npm run build`
+4. if we create react app using npx create-react-app 
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+   -> jest dependency will not belisted in dependencies
+   -> but react-script need jest dependency so as part of react-script it is present in node_modules
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+5. where we need jest 
 
-### `npm run eject`
+   To actully run the test written we need jest, In package.json there is script which will run test for us 
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+6. test function
+   ex: test('renders learn react link', () => {
+   render(<App />);
+   const linkElement = screen.getByText(/learn react/i);
+   expect(linkElement).toBeInTheDocument();
+   });
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+   test(name,function,timeout);
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+   name -> identify test (what test case is doing)
+   function -> writing code to test the expected result
+   timeout -> delay to run tests -> optional argument
