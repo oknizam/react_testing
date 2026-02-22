@@ -1,7 +1,11 @@
-function DemoTest() {
+interface demoProps {
+  name?: string
+}
+
+function DemoTest(props: demoProps) {
   return (
     <div>
-      Hello Demo test
+      {`Hello ${props.name}`}
     </div>
   )
 }

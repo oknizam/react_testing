@@ -41,3 +41,42 @@
    name -> identify test (what test case is doing)
    function -> writing code to test the expected result
    timeout -> delay to run tests -> optional argument
+
+7. watch mode only run test on changed files from last commit
+
+
+8. Grouping test using decribe
+
+   describe(name, fn)
+
+   1. name -> group name
+   2. function which  expectation to  test
+
+   3. we can also nested grouping
+
+9. describe come with skip and only
+
+   1. skip -> skip current test
+   2. only -> skip all test except current
+
+
+10. file convention
+
+   1. .test.tsx , .test.js
+   2. .spec.tsx , .spec.js
+   3. folder __tests__/ .tsx ,js
+
+
+11. we can use "it" instead of "test"  function both are same
+
+12. getByRole -> to access element by name like button , from inouts
+
+13. getByText -> get element by text
+
+14. fireEvent for event triggering
+
+   fireEvent.click();
+   fireEvent.change();
+
+
+
